@@ -249,7 +249,8 @@
 
         <div class="sim is-locked reveal" style="--d:.1s" id="sim">
           <!-- Etapa 1: dados do cliente. O simulador fica borrado até eles serem válidos. -->
-          <form class="sim__gate" id="sim-gate" novalidate>
+          <div class="sim__gate">
+          <form class="sim__card" id="sim-gate" novalidate>
             <p class="sim__step">Passo 1 de 2</p>
             <h3 class="sim__title">Libere o simulador</h3>
             <p class="sim__hint">Precisamos de alguns dados para preparar sua simulação.</p>
@@ -291,6 +292,7 @@
               Seus dados vão só para a LC Veículos.
             </p>
           </form>
+          </div>
 
           <!-- Etapa 2: simulador (borrado e inativo enquanto bloqueado) -->
           <div class="sim__body" id="sim-body" inert aria-hidden="true">

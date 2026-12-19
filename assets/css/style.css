@@ -326,14 +326,19 @@ figure { margin: 0; }
 .finance__list li { display: flex; align-items: center; gap: .6rem; }
 .finance__list .i { width: 1.6rem; height: 1.6rem; padding: .25rem; border-radius: 50%; background: rgba(0, 0, 0, .2); }
 
-.sim { position: relative; border-radius: var(--radius-lg); overflow: hidden; background: #fff; color: var(--text); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); min-height: 560px; }
+.sim { position: relative; display: grid; border-radius: var(--radius-lg); overflow: hidden; background: #fff; color: var(--text); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .55); }
 
 /* Etapa 1: cadastro por cima do simulador borrado */
 .sim__gate {
-  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: center; gap: .9rem;
-  padding: clamp(1.5rem, 4vw, 2.4rem);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .92));
+  grid-area: 1 / 1; position: relative; z-index: 2; display: grid; place-items: center;
+  padding: clamp(.9rem, 3vw, 1.6rem);
+  background: rgba(11, 11, 13, .18);
   transition: opacity .45s var(--ease), visibility .45s;
+}
+.sim__card {
+  width: 100%; max-width: 30rem; display: flex; flex-direction: column; gap: .85rem;
+  padding: clamp(1.3rem, 3.5vw, 2rem); border-radius: var(--radius-lg);
+  background: #fff; box-shadow: 0 30px 60px -20px rgba(11, 11, 13, .55), 0 0 0 1px rgba(11, 11, 13, .06);
 }
 .sim__step { font-family: var(--f-display); font-style: italic; font-weight: 700; font-size: .9rem; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
 .sim__title { font-family: var(--f-display); font-style: italic; font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.1rem); text-transform: uppercase; color: var(--ink); line-height: 1; }
@@ -360,8 +365,8 @@ figure { margin: 0; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* Etapa 2: simulador */
-.sim__body { transition: filter .5s var(--ease), opacity .5s var(--ease); }
-.sim.is-locked .sim__body { filter: blur(7px) saturate(.8); opacity: .75; user-select: none; pointer-events: none; }
+.sim__body { grid-area: 1 / 1; min-width: 0; transition: filter .5s var(--ease), opacity .5s var(--ease); }
+.sim.is-locked .sim__body { filter: blur(5px); user-select: none; pointer-events: none; }
 .sim:not(.is-locked) .sim__gate { opacity: 0; visibility: hidden; }
 
 .sim__controls { background: var(--ink); color: #e5e5ea; padding: clamp(1.4rem, 3.5vw, 2rem); display: grid; gap: 1.4rem; }
@@ -510,7 +515,6 @@ figure { margin: 0; }
   .deliveries { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
   .delivery figcaption { font-size: .95rem; padding: 2rem .7rem .7rem; }
   .field-row { grid-template-columns: 1fr; }
-  .sim { min-height: 640px; }
   .terms__opts { gap: .35rem; }
   .terms__opts span { font-size: 1rem; padding: .6rem 0; }
   .sim__facts { grid-template-columns: 1fr 1fr; }
