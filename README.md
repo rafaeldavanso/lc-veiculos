@@ -10,8 +10,10 @@ qualquer hospedagem (Hostinger, GitHub Pages, Netlify, Vercel etc.).
 
 ```
 index.html            Página única com todas as seções
+politica-de-privacidade.html  Política de privacidade (LGPD) e cookies
 assets/css/style.css  Estilos (identidade: vermelho #E30613, preto e branco)
-assets/js/main.js     Menu, WhatsApp, cards de veículos, "aberto agora"
+assets/js/main.js     Menu, WhatsApp, cards de veículos, "aberto agora", simulador
+assets/js/cookies.js  Aviso de cookies; o mapa do Google só carrega com aceite
 assets/img/           Logo e fotos extraídas do Instagram @veiculos.lc
 api/cadastro.php      Envia por e-mail os dados do cliente do simulador (precisa de PHP)
 api/config.php        E-mail da loja e remetente (configurar antes de publicar)

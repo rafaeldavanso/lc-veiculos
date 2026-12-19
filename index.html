@@ -279,7 +279,7 @@
             </div>
             <label class="check">
               <input type="checkbox" id="sim-ok" name="consentimento" required>
-              <span>Autorizo a LC Veículos a usar estes dados para a simulação e para falar comigo sobre o financiamento.</span>
+              <span>Autorizo a LC Veículos a usar estes dados para a simulação e para falar comigo sobre o financiamento, conforme a <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span>
             </label>
             <p class="field__error" id="sim-ok-err" aria-live="polite"></p>
 
@@ -438,8 +438,12 @@
         <div class="visit__map reveal" style="--d:.1s">
           <iframe
             title="Mapa: LC Veículos na Av. Cel. Quito Junqueira, 529, Ribeirão Preto"
-            src="https://www.google.com/maps?q=Av.+Cel.+Quito+Junqueira,+529+-+Campos+El%C3%ADseos,+Ribeir%C3%A3o+Preto+-+SP&output=embed"
+            data-src="https://www.google.com/maps?q=Av.+Cel.+Quito+Junqueira,+529+-+Campos+El%C3%ADseos,+Ribeir%C3%A3o+Preto+-+SP&output=embed"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-consent">
+            <p>O mapa do Google usa cookies e só carrega com a sua permissão.</p>
+            <button type="button" class="btn btn--ghost" data-load-map>Carregar mapa</button>
+          </div>
         </div>
       </div>
     </section>
@@ -464,6 +468,10 @@
          Av. Cel. Quito Junqueira, 529 – Campos Elíseos – Ribeirão Preto/SP</p>
       <p class="footer__note">*Financiamento sujeito à análise de crédito. Condições, taxas e prazos podem variar; consulte na loja.
         Fotos meramente ilustrativas; disponibilidade e preços sujeitos a alteração sem aviso prévio.</p>
+      <p class="footer__links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <button type="button" data-cookie-prefs>Preferências de cookies</button>
+      </p>
       <p class="footer__copy">© <span id="ano"></span> LC Veículos. Todos os direitos reservados.</p>
     </div>
   </footer>
@@ -493,5 +501,6 @@
   </svg>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cookies.js" defer></script>
 </body>
 </html>
