@@ -60,6 +60,7 @@
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#destaques">Destaques</a></li>
           <li><a href="#consignacao">Consignação</a></li>
+          <li><a href="#financiamento">Financiamento</a></li>
           <li><a href="#entregas">Clientes</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
@@ -232,22 +233,121 @@
       </div>
     </section>
 
-    <!-- ===== Financiamento ===== -->
-    <section class="finance">
-      <div class="container finance__inner reveal">
-        <div>
+    <!-- ===== Financiamento (simulador) ===== -->
+    <section class="finance" id="financiamento">
+      <div class="container finance__grid">
+        <div class="finance__copy reveal">
           <p class="kicker kicker--light">Financiamento</p>
-          <h2 class="title title--light">Realize o sonho do <em>carro novo</em></h2>
+          <h2 class="title title--light">Simule sua parcela <em>agora</em></h2>
+          <p class="finance__lead">Informe seus dados, ajuste o valor, a entrada e o prazo, e envie a simulação pronta para a nossa equipe pelo WhatsApp.</p>
+          <ul class="finance__list">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Taxas reduzidas</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Prazo em até 60x*</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Seu usado na troca</li>
+          </ul>
         </div>
-        <ul class="finance__list">
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Taxas reduzidas</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Prazo em até 60x*</li>
-          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg> Seu usado na troca</li>
-        </ul>
-        <a href="#" class="btn btn--light btn--lg" data-wa="Olá! Gostaria de fazer uma simulação de financiamento.">
-          Simular agora
-          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
+
+        <div class="sim is-locked reveal" style="--d:.1s" id="sim">
+          <!-- Etapa 1: dados do cliente. O simulador fica borrado até eles serem válidos. -->
+          <form class="sim__gate" id="sim-gate" novalidate>
+            <p class="sim__step">Passo 1 de 2</p>
+            <h3 class="sim__title">Libere o simulador</h3>
+            <p class="sim__hint">Precisamos de alguns dados para preparar sua simulação.</p>
+
+            <div class="field">
+              <label for="sim-nome">Nome completo</label>
+              <input id="sim-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome" required maxlength="120">
+              <p class="field__error" id="sim-nome-err" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="sim-nasc">Data de nascimento</label>
+                <input id="sim-nasc" name="nascimento" type="text" inputmode="numeric" autocomplete="bday" placeholder="dd/mm/aaaa" required maxlength="10">
+                <p class="field__error" id="sim-nasc-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="sim-cpf">CPF</label>
+                <input id="sim-cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00" required maxlength="14">
+                <p class="field__error" id="sim-cpf-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <!-- Campo anti-robô: fica escondido para pessoas -->
+            <div class="hp" aria-hidden="true">
+              <label for="sim-site">Não preencha</label>
+              <input id="sim-site" name="site" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <label class="check">
+              <input type="checkbox" id="sim-ok" name="consentimento" required>
+              <span>Autorizo a LC Veículos a usar estes dados para a simulação e para falar comigo sobre o financiamento.</span>
+            </label>
+            <p class="field__error" id="sim-ok-err" aria-live="polite"></p>
+
+            <button class="btn btn--primary btn--lg sim__unlock" type="submit">
+              Liberar simulador
+              <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
+            </button>
+            <p class="sim__lock-note">
+              <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+              Seus dados vão só para a LC Veículos.
+            </p>
+          </form>
+
+          <!-- Etapa 2: simulador (borrado e inativo enquanto bloqueado) -->
+          <div class="sim__body" id="sim-body" inert aria-hidden="true">
+            <div class="sim__controls">
+              <p class="sim__who" id="sim-who" hidden></p>
+
+              <div class="field">
+                <label for="sim-carro">Carro do estoque</label>
+                <select id="sim-carro">
+                  <option value="">Outro valor</option>
+                </select>
+              </div>
+
+              <div class="range">
+                <div class="range__head">
+                  <label for="sim-valor">Valor do carro</label>
+                  <output id="sim-valor-out" for="sim-valor">R$ 60.000</output>
+                </div>
+                <input id="sim-valor" type="range" min="10000" max="300000" step="100" value="60000">
+              </div>
+
+              <div class="range">
+                <div class="range__head">
+                  <label for="sim-entrada">Entrada</label>
+                  <output id="sim-entrada-out" for="sim-entrada">R$ 18.000 · 30%</output>
+                </div>
+                <input id="sim-entrada" type="range" min="0" max="90" step="5" value="30">
+              </div>
+
+              <fieldset class="terms">
+                <legend>Prazo <output id="sim-prazo-out">48 meses</output></legend>
+                <div class="terms__opts">
+                  <label><input type="radio" name="prazo" value="12"><span>12x</span></label>
+                  <label><input type="radio" name="prazo" value="24"><span>24x</span></label>
+                  <label><input type="radio" name="prazo" value="36"><span>36x</span></label>
+                  <label><input type="radio" name="prazo" value="48" checked><span>48x</span></label>
+                  <label><input type="radio" name="prazo" value="60"><span>60x</span></label>
+                </div>
+              </fieldset>
+            </div>
+
+            <div class="sim__result">
+              <p class="sim__label">Parcela estimada</p>
+              <p class="sim__value"><strong id="sim-parcela">R$ 1.366</strong><span>/mês</span></p>
+              <dl class="sim__facts">
+                <div><dt>Valor financiado</dt><dd id="sim-financiado">R$ 42.000</dd></div>
+                <div><dt>Entrada</dt><dd id="sim-entrada-res">R$ 18.000</dd></div>
+                <div><dt>Prazo</dt><dd id="sim-prazo-res">48x</dd></div>
+              </dl>
+              <button class="btn btn--primary btn--lg sim__send" type="button" id="sim-send">
+                <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+                Enviar Simulação
+              </button>
+              <p class="sim__note" id="sim-note">Simulação ilustrativa com taxa de referência de 1,99% ao mês. Condições sujeitas à análise de crédito.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
