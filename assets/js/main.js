@@ -146,6 +146,252 @@
     } catch (e) { /* sem suporte a fuso horário */ }
   }
 
+  /* ===== Simulador de financiamento =====
+     O simulador fica borrado até o cliente informar nome, nascimento e CPF válidos.
+     Ao liberar, os dados vão por e-mail para a loja (api/cadastro.php).
+     "Enviar Simulação" abre o WhatsApp da loja com os dados e a simulação. */
+  const TAXA_MENSAL = 0.0199;              // 1,99% ao mês (taxa de referência da simulação)
+  const ENDPOINT_CADASTRO = 'api/cadastro.php'; // e-mail da loja: configure em api/config.php
+
+  const sim = document.getElementById('sim');
+  if (sim) {
+    const $ = (id) => document.getElementById(id);
+    const gate = $('sim-gate');
+    const body = $('sim-body');
+    const brl = (v) => 'R$ ' + fmt.format(Math.round(v));
+    let cliente = null;
+
+    /* --- Validações --- */
+    const soDigitos = (s) => s.replace(/\D/g, '');
+
+    function cpfValido(valor) {
+      const c = soDigitos(valor);
+      if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+      const dv = (len) => {
+        let soma = 0;
+        for (let i = 0; i < len; i++) soma += Number(c[i]) * (len + 1 - i);
+        const r = (soma * 10) % 11;
+        return r === 10 ? 0 : r;
+      };
+      return dv(9) === Number(c[9]) && dv(10) === Number(c[10]);
+    }
+
+    function lerData(valor) {
+      const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(valor);
+      if (!m) return null;
+      const d = Number(m[1]), mes = Number(m[2]), a = Number(m[3]);
+      const dt = new Date(a, mes - 1, d);
+      if (dt.getFullYear() !== a || dt.getMonth() !== mes - 1 || dt.getDate() !== d) return null;
+      return dt;
+    }
+
+    function idade(dt) {
+      const hoje = new Date();
+      let anos = hoje.getFullYear() - dt.getFullYear();
+      const m = hoje.getMonth() - dt.getMonth();
+      if (m < 0 || (m === 0 && hoje.getDate() < dt.getDate())) anos--;
+      return anos;
+    }
+
+    const regras = {
+      'sim-nome': (v) => {
+        const nome = v.trim().replace(/\s+/g, ' ');
+        if (!nome) return 'Informe seu nome completo.';
+        if (!/^[A-Za-zÀ-ÖØ-öø-ÿ' .-]+$/.test(nome)) return 'Use apenas letras no nome.';
+        const partes = nome.split(' ').filter((p) => p.replace(/[.'-]/g, '').length >= 2);
+        if (partes.length < 2) return 'Informe nome e sobrenome.';
+        return '';
+      },
+      'sim-nasc': (v) => {
+        if (!v) return 'Informe sua data de nascimento.';
+        const dt = lerData(v);
+        if (!dt) return 'Data inválida. Use dd/mm/aaaa.';
+        const anos = idade(dt);
+        if (anos < 18) return 'O financiamento é para maiores de 18 anos.';
+        if (anos > 100) return 'Confira o ano de nascimento.';
+        return '';
+      },
+      'sim-cpf': (v) => {
+        if (!soDigitos(v)) return 'Informe seu CPF.';
+        if (soDigitos(v).length < 11) return 'O CPF tem 11 números.';
+        if (!cpfValido(v)) return 'CPF inválido. Confira os números.';
+        return '';
+      },
+      'sim-ok': (v, el) => (el.checked ? '' : 'Marque a autorização para continuar.')
+    };
+
+    function checar(id, mostrar) {
+      const el = $(id);
+      const erro = regras[id](el.value, el);
+      if (mostrar) {
+        $(id + '-err').textContent = erro;
+        el.setAttribute('aria-invalid', erro ? 'true' : 'false');
+        if (el.type !== 'checkbox') el.classList.toggle('is-valid', !erro);
+      }
+      return !erro;
+    }
+
+    /* --- Máscaras --- */
+    $('sim-cpf').addEventListener('input', (e) => {
+      const d = soDigitos(e.target.value).slice(0, 11);
+      e.target.value = d
+        .replace(/^(\d{3})(\d)/, '$1.$2')
+        .replace(/^(\d{3})\.(\d{3})(\d)/, '$1.$2.$3')
+        .replace(/\.(\d{3})(\d{1,2})$/, '.$1-$2');
+    });
+    $('sim-nasc').addEventListener('input', (e) => {
+      const d = soDigitos(e.target.value).slice(0, 8);
+      e.target.value = d.replace(/^(\d{2})(\d)/, '$1/$2').replace(/^(\d{2})\/(\d{2})(\d)/, '$1/$2/$3');
+    });
+
+    Object.keys(regras).forEach((id) => {
+      const el = $(id);
+      el.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') checar(id, true); });
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') checar(id, true);
+      });
+    });
+
+    /* --- Liberar --- */
+    function setBloqueado(bloq) {
+      sim.classList.toggle('is-locked', bloq);
+      if (bloq) {
+        body.setAttribute('inert', '');
+        body.setAttribute('aria-hidden', 'true');
+        gate.removeAttribute('inert');
+        gate.removeAttribute('aria-hidden');
+      } else {
+        body.removeAttribute('inert');
+        body.removeAttribute('aria-hidden');
+        gate.setAttribute('inert', '');
+        gate.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function avisarLoja(dados) {
+      try {
+        fetch(ENDPOINT_CADASTRO, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(dados),
+          keepalive: true
+        }).catch(() => { /* o simulador continua liberado mesmo se o e-mail falhar */ });
+      } catch (e) { /* idem */ }
+    }
+
+    gate.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ids = Object.keys(regras);
+      const ok = ids.map((id) => checar(id, true)).every(Boolean);
+      if (!ok) {
+        const primeiro = ids.find((id) => $(id).getAttribute('aria-invalid') === 'true');
+        if (primeiro) $(primeiro).focus();
+        return;
+      }
+      cliente = {
+        nome: $('sim-nome').value.trim().replace(/\s+/g, ' '),
+        nascimento: $('sim-nasc').value,
+        cpf: $('sim-cpf').value,
+        consentimento: true,
+        site: $('sim-site').value,
+        pagina: location.href.split('#')[0]
+      };
+      avisarLoja(cliente);
+
+      const who = $('sim-who');
+      who.innerHTML = 'Simulação de <strong></strong>. <button type="button">Alterar dados</button>';
+      who.querySelector('strong').textContent = cliente.nome.split(' ')[0];
+      who.hidden = false;
+      who.querySelector('button').addEventListener('click', () => {
+        setBloqueado(true);
+        $('sim-nome').focus();
+      });
+
+      setBloqueado(false);
+      $('sim-carro').focus({ preventScroll: true });
+    });
+
+    /* --- Cálculo --- */
+    const valor = $('sim-valor');
+    const entrada = $('sim-entrada');
+    const carro = $('sim-carro');
+
+    ESTOQUE.forEach((c, i) => {
+      const op = document.createElement('option');
+      op.value = String(i);
+      op.textContent = `${c.marca} ${c.modelo} ${c.ano} · ${brl(c.preco)}`;
+      carro.appendChild(op);
+    });
+
+    const pintar = (r) => {
+      const p = ((r.value - r.min) / (r.max - r.min)) * 100;
+      r.style.setProperty('--p', p + '%');
+    };
+    const prazoAtual = () => Number(sim.querySelector('input[name="prazo"]:checked').value);
+
+    function calcular() {
+      const v = Number(valor.value);
+      const pct = Number(entrada.value);
+      const n = prazoAtual();
+      const ent = v * pct / 100;
+      const fin = v - ent;
+      const parcela = fin <= 0 ? 0 : fin * TAXA_MENSAL / (1 - Math.pow(1 + TAXA_MENSAL, -n));
+      return { v, pct, n, ent, fin, parcela };
+    }
+
+    function atualizar() {
+      const r = calcular();
+      pintar(valor); pintar(entrada);
+      $('sim-valor-out').textContent = brl(r.v);
+      $('sim-entrada-out').textContent = `${brl(r.ent)} · ${r.pct}%`;
+      $('sim-prazo-out').textContent = `${r.n} meses`;
+      $('sim-parcela').textContent = brl(r.parcela);
+      $('sim-financiado').textContent = brl(r.fin);
+      $('sim-entrada-res').textContent = brl(r.ent);
+      $('sim-prazo-res').textContent = `${r.n}x`;
+    }
+
+    carro.addEventListener('change', () => {
+      const c = ESTOQUE[Number(carro.value)];
+      if (carro.value !== '' && c) valor.value = c.preco;
+      atualizar();
+    });
+    valor.addEventListener('input', () => {
+      const c = ESTOQUE[Number(carro.value)];
+      if (carro.value !== '' && (!c || Number(valor.value) !== c.preco)) carro.value = '';
+      atualizar();
+    });
+    entrada.addEventListener('input', atualizar);
+    sim.querySelectorAll('input[name="prazo"]').forEach((r) => r.addEventListener('change', atualizar));
+    atualizar();
+
+    /* --- Enviar para o WhatsApp --- */
+    $('sim-send').addEventListener('click', () => {
+      if (!cliente) { setBloqueado(true); return; }
+      const r = calcular();
+      const c = carro.value !== '' ? ESTOQUE[Number(carro.value)] : null;
+      const linhas = [
+        'Olá, LC Veículos! Fiz uma simulação de financiamento no site.',
+        '',
+        '*Meus dados*',
+        `Nome: ${cliente.nome}`,
+        `Nascimento: ${cliente.nascimento}`,
+        `CPF: ${cliente.cpf}`,
+        '',
+        '*Simulação*',
+        c ? `Carro: ${c.marca} ${c.modelo} ${c.ano}` : null,
+        `Valor do carro: ${brl(r.v)}`,
+        `Entrada: ${brl(r.ent)} (${r.pct}%)`,
+        `Valor financiado: ${brl(r.fin)}`,
+        `Prazo: ${r.n}x`,
+        `Parcela estimada: ${brl(r.parcela)}/mês`,
+        '',
+        'Gostaria de seguir com a análise de crédito.'
+      ].filter((l) => l !== null);
+      window.open(waLink(linhas.join('\n')), '_blank', 'noopener');
+    });
+  }
+
   /* ===== Ano no rodapé ===== */
   const ano = document.getElementById('ano');
   if (ano) ano.textContent = new Date().getFullYear();

@@ -1,0 +1,5 @@
+# Só o cadastro.php pode ser acessado pelo navegador.
+<Files "config.php">
+  Require all denied
+</Files>
+Options -Indexes
