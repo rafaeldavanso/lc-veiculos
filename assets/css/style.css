@@ -542,3 +542,52 @@ figure { margin: 0; }
 html, body { overflow-x: clip; }
 .hero, .section, .finance { overflow-x: clip; }
 .route { display: flex; width: fit-content; margin-top: 1.4rem; }
+
+/* ---------- Aviso de cookies ---------- */
+.cookie {
+  position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 70; margin-inline: auto; max-width: 760px;
+  display: flex; align-items: center; gap: 1.2rem; padding: 1.1rem 1.25rem;
+  background: var(--ink-2); color: #e5e5ea; border: 1px solid var(--line-dark); border-radius: var(--radius);
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .7);
+}
+.cookie[hidden] { display: none; }
+.cookie__text { font-size: .92rem; line-height: 1.5; }
+.cookie__text a { color: #fff; text-underline-offset: 3px; }
+.cookie__actions { display: flex; gap: .6rem; flex: none; }
+.cookie .btn { padding: .6rem 1.1rem; font-size: .98rem; }
+
+/* Mapa bloqueado até o aceite */
+.map-consent {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem;
+  padding: 1.5rem; text-align: center; color: #cfcfd6; font-size: .95rem;
+}
+.map-consent .btn { margin-top: .2rem; }
+
+/* ---------- Página de política ---------- */
+.legal-hero { background: var(--ink); color: #fff; padding: calc(var(--header-h) + clamp(3rem, 7vw, 5rem)) 0 clamp(2.5rem, 6vw, 4rem); }
+.legal-hero .lead { margin-top: 1rem; }
+.legal { padding: clamp(3rem, 7vw, 5rem) 0; }
+.legal__body { max-width: 46rem; }
+.legal__body h2 {
+  font-family: var(--f-display); font-style: italic; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(1.45rem, 2.6vw, 1.8rem); color: var(--ink); margin: 2.4rem 0 .8rem; scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.legal__body h2:first-child { margin-top: 0; }
+.legal__body p, .legal__body li { color: #3a3a42; line-height: 1.65; }
+.legal__body p + p { margin-top: .8rem; }
+.legal__body ul { list-style: disc; padding-left: 1.3rem; display: grid; gap: .45rem; margin: .6rem 0; }
+.legal__body a { color: var(--red-600); text-underline-offset: 3px; }
+.legal__body strong { color: var(--ink); }
+.legal__date { margin-top: 2.5rem; font-size: .9rem; color: var(--muted); }
+.header--solid { background: rgba(11, 11, 13, .94); border-color: var(--line-dark); }
+
+.footer__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.2rem; font-size: .9rem; }
+.footer__links a, .footer__links button { color: #e3e3e8; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.footer__links a:hover, .footer__links button:hover { color: #fff; }
+
+@media (max-width: 640px) {
+  .cookie { flex-direction: column; align-items: stretch; left: .75rem; right: .75rem; bottom: .75rem; }
+  .cookie__actions .btn { flex: 1; }
+}
+.check a { color: var(--red-600); text-underline-offset: 2px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--red-600); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
