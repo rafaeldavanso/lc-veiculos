@@ -9,10 +9,12 @@ qualquer hospedagem (Hostinger, GitHub Pages, Netlify, Vercel etc.).
 ## Estrutura
 
 ```
-index.html            Página única com todas as seções
+index.html            Página inicial com todas as seções
+estoque.html          Estoque completo com filtros (marca, modelo, preço, ano e Km)
 politica-de-privacidade.html  Política de privacidade (LGPD) e cookies
 assets/css/style.css  Estilos (identidade: vermelho #E30613, preto e branco)
-assets/js/main.js     Menu, WhatsApp, cards de veículos, "aberto agora", simulador
+assets/js/estoque-dados.js  Lista de carros do estoque (edite aqui)
+assets/js/main.js     Menu, WhatsApp, cards e filtros do estoque, "aberto agora", simulador
 assets/js/cookies.js  Aviso de cookies; o mapa do Google só carrega com aceite
 assets/img/           Logo e fotos extraídas do Instagram @veiculos.lc
 api/cadastro.php      Envia por e-mail os dados do cliente do simulador (precisa de PHP)
@@ -21,10 +23,10 @@ api/config.php        E-mail da loja e remetente (configurar antes de publicar)
 
 ## Seções
 
-1. Hero: "Especialistas em seminovos", com chamadas para o estoque e a avaliação do carro
+1. Hero: "Especialistas em seminovos", chamadas para o estoque e a avaliação do carro, e horário de funcionamento
 2. Pilares: confiança, veículos selecionados, transparência
 3. Serviços: venda, compra, troca, consignação e financiamento
-4. Destaques do estoque (cards gerados pelo JS)
+4. Destaques do estoque (carros com `destaque: true`, até 2) e chamada para a página Estoque
 5. Consignação em 3 passos
 6. Simulador de financiamento (`#financiamento`)
 7. Entregas de chaves ("Mais uma família satisfeita")
@@ -33,12 +35,15 @@ api/config.php        E-mail da loja e remetente (configurar antes de publicar)
 
 ## Como editar
 
-- **Carros em destaque:** edite a lista `ESTOQUE` no início de `assets/js/main.js`
-  (marca, modelo, ano, km, preço, imagem e itens).
+- **Estoque:** edite `assets/js/estoque-dados.js`. Cada carro é um bloco com marca, modelo,
+  versão, ano, km, preço, câmbio e combustível (opcionais), tipo, itens, foto e data do anúncio.
+  A mesma lista alimenta a página Estoque, os destaques da página inicial e o simulador.
+  Os filtros de marca e modelo se montam sozinhos a partir da lista.
+- **Fotos dos carros:** `assets/img/`, em `.jpg` e `.webp`, 1024 × 600 px.
 - **WhatsApp:** constante `WHATSAPP` em `assets/js/main.js`. Todo elemento com
   `data-wa="mensagem"` vira um link de WhatsApp com essa mensagem.
-- **Horários:** `index.html` (seção `#contato`), o JSON-LD no `<head>` e a função
-  "Aberto agora" no `main.js`.
+- **Horários:** `index.html` (topo da página, seção `#contato` e rodapé), `estoque.html`
+  (topo e rodapé), o JSON-LD no `<head>` do `index.html` e a função "Aberto agora" no `main.js`.
 
 ## Simulador de financiamento
 
