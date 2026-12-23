@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estoque de seminovos | LC Veículos – Ribeirão Preto</title>
+  <meta name="description" content="Carros seminovos à venda na LC Veículos, em Ribeirão Preto/SP. Filtre por marca, modelo, preço, ano e quilometragem e fale com a loja pelo WhatsApp.">
+  <meta name="theme-color" content="#0b0b0d">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Estoque de seminovos | LC Veículos">
+  <meta property="og:description" content="Seminovos selecionados em Ribeirão Preto. Filtre por marca, modelo, preço, ano e Km.">
+  <meta property="og:image" content="assets/img/fachada.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== Header ===== -->
+  <header class="header header--solid" id="topo">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="LC Veículos – página inicial">
+        <img src="assets/img/logo-lc-wide.png" alt="LC Veículos" width="536" height="188">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <ul>
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="estoque.html" class="is-active" aria-current="page">Estoque</a></li>
+          <li><a href="index.html#consignacao">Consignação</a></li>
+          <li><a href="index.html#financiamento">Financiamento</a></li>
+          <li><a href="index.html#entregas">Clientes</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+        <a class="btn btn--primary nav__cta" data-wa="Olá, LC Veículos! Vim pelo site e gostaria de mais informações." href="#">
+          <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          (16) 99781-8007
+        </a>
+      </nav>
+
+      <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="stock-hero">
+      <div class="container stock-hero__inner">
+        <div>
+          <p class="kicker">Estoque</p>
+          <h1 class="title title--light">Carros <em>disponíveis</em></h1>
+          <p class="lead">Seminovos selecionados no nosso pátio da Av. Cel. Quito Junqueira. O estoque muda toda semana: confirme a disponibilidade pelo WhatsApp antes de visitar.</p>
+        </div>
+        <div class="stock-hero__hours" aria-label="Horário de funcionamento">
+          <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+          <ul>
+            <li><strong>Seg a sex</strong> 9h às 18h</li>
+            <li><strong>Sábado</strong> 9h às 13h</li>
+            <li><strong>Domingo</strong> fechado</li>
+          </ul>
+          <p class="open-now" data-open-now="Fechado agora" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark stock">
+      <div class="container">
+        <form class="filters" role="search" aria-label="Filtrar estoque" onsubmit="return false">
+          <div class="filters__field">
+            <label for="f-marca">Marca</label>
+            <select id="f-marca"><option value="">Todas as marcas</option></select>
+          </div>
+          <div class="filters__field">
+            <label for="f-modelo">Modelo</label>
+            <select id="f-modelo"><option value="">Todos os modelos</option></select>
+          </div>
+          <div class="filters__field">
+            <label for="f-ordem">Ordenar por</label>
+            <select id="f-ordem">
+              <option value="recentes">Mais recentes</option>
+              <option value="menor-preco">Menor preço</option>
+              <option value="maior-preco">Maior preço</option>
+              <option value="ano-novo">Ano mais novo</option>
+              <option value="menor-km">Menor Km</option>
+            </select>
+          </div>
+          <button type="button" class="filters__reset" id="f-limpar" hidden>Limpar filtros</button>
+        </form>
+
+        <p class="stock__count" aria-live="polite"><strong id="estoque-count">Carregando…</strong> no estoque</p>
+
+        <div class="cars" id="estoque-grid">
+          <noscript><p class="stock-empty">Ative o JavaScript para ver o estoque, ou fale com a gente pelo WhatsApp (16) 99781-8007.</p></noscript>
+        </div>
+
+        <aside class="stock__more">
+          <div>
+            <h2>Não achou o seu?</h2>
+            <p>Conte o que você procura que a gente encontra para você. Também avaliamos o seu usado na troca.</p>
+          </div>
+          <a class="btn btn--primary btn--lg" href="#" data-wa="Olá! Estou procurando um carro e não achei no estoque do site.">
+            <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Falar com a equipe
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <img src="assets/img/logo-lc-wide.png" alt="LC Veículos" width="536" height="188" loading="lazy">
+      <p>Especialistas em seminovos · Compramos, vendemos e trocamos.<br>
+         Av. Cel. Quito Junqueira, 529 – Campos Elíseos – Ribeirão Preto/SP<br>
+         Segunda a sexta, 9h às 18h · Sábado, 9h às 13h · Domingo fechado</p>
+      <p class="footer__note">*Financiamento sujeito à análise de crédito. Condições, taxas e prazos podem variar; consulte na loja.
+        Fotos meramente ilustrativas; disponibilidade e preços sujeitos a alteração sem aviso prévio.</p>
+      <p class="footer__links">
+        <a href="politica-de-privacidade.html">Política de Privacidade</a>
+        <button type="button" data-cookie-prefs>Preferências de cookies</button>
+      </p>
+      <p class="footer__copy">© <span id="ano"></span> LC Veículos. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="#" data-wa="Olá, LC Veículos! Vim pelo site e gostaria de mais informações." aria-label="Conversar no WhatsApp">
+    <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
+  <!-- ===== Ícones (SVG sprite) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.6A2 2 0 0 0 13.7 6H8.3a2 2 0 0 0-1.6.9L4 10.5 2.6 11A1 1 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+      <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-cash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+      <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
+      <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M5 8v8M12 8v8M19 8v2a2 2 0 0 1-2 2H5"/></symbol>
+      <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M2 22h14M7 8h4"/><path d="M15 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.32 11.32 0 0 0 12.05.63C5.77.63.66 5.74.66 12.02c0 2.01.52 3.97 1.52 5.69L.56 23.6l6.03-1.58a11.37 11.37 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="assets/js/estoque-dados.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/cookies.js" defer></script>
+</body>
+</html>

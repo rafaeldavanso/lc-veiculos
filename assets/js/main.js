@@ -3,31 +3,9 @@
   'use strict';
 
   /* ===== Configuração =====
-     Altere aqui o WhatsApp e os carros em destaque. */
+     WhatsApp da loja. Os carros ficam em assets/js/estoque-dados.js. */
   const WHATSAPP = '5516997818007';
-
-  const ESTOQUE = [
-    {
-      marca: 'Chevrolet',
-      modelo: 'Montana LS 1.4 Econoflex',
-      ano: 2013,
-      km: 131455,
-      preco: 38900,
-      img: 'assets/img/montana-ls-2013',
-      itens: ['Ar-condicionado', 'Direção hidráulica', 'Protetor de caçamba'],
-      tag: 'Picape'
-    },
-    {
-      marca: 'Renault',
-      modelo: 'Sandero Stepway 1.6 SCe',
-      ano: 2019,
-      km: 82189,
-      preco: 53900,
-      img: 'assets/img/sandero-stepway-2019',
-      itens: ['Ar-condicionado', 'Direção eletro-hidráulica', 'Vidros e retrovisores elétricos'],
-      tag: 'Hatch'
-    }
-  ];
+  const ESTOQUE = Array.isArray(window.LC_ESTOQUE) ? window.LC_ESTOQUE : [];
 
   const fmt = new Intl.NumberFormat('pt-BR');
   const waLink = (msg) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
@@ -44,43 +22,140 @@
   }
 
   /* ===== Cards de veículos ===== */
-  const grid = document.getElementById('cars-grid');
-  if (grid) {
-    const cards = ESTOQUE.map((c) => `
+  const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (ch) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const nomeCompleto = (c) => [c.marca, c.modelo, c.versao, c.ano].filter(Boolean).join(' ');
+
+  function cardHTML(c) {
+    const extras = [
+      c.cambio ? `<span><svg class="i" aria-hidden="true"><use href="#i-gear"/></svg>${esc(c.cambio)}</span>` : '',
+      c.combustivel ? `<span><svg class="i" aria-hidden="true"><use href="#i-fuel"/></svg>${esc(c.combustivel)}</span>` : ''
+    ].join('');
+    return `
       <article class="car reveal">
         <div class="car__media">
           <picture>
-            <source srcset="${c.img}.webp" type="image/webp">
-            <img src="${c.img}.jpg" alt="${c.marca} ${c.modelo} ${c.ano}" width="1024" height="600" loading="lazy">
+            <source srcset="${esc(c.img)}.webp" type="image/webp">
+            <img src="${esc(c.img)}.jpg" alt="${esc(nomeCompleto(c))}" width="1024" height="600" loading="lazy">
           </picture>
-          ${c.tag ? `<span class="car__tag">${c.tag}</span>` : ''}
+          ${c.tipo ? `<span class="car__tag">${esc(c.tipo)}</span>` : ''}
         </div>
         <div class="car__body">
           <div>
-            <p class="car__brand">${c.marca}</p>
-            <h3 class="car__name">${c.modelo}</h3>
+            <p class="car__brand">${esc(c.marca)}</p>
+            <h3 class="car__name">${esc(c.modelo)}${c.versao ? ` <span class="car__version">${esc(c.versao)}</span>` : ''}</h3>
           </div>
           <div class="car__meta">
-            <span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>${c.ano}</span>
+            <span><svg class="i" aria-hidden="true"><use href="#i-calendar"/></svg>${esc(c.ano)}</span>
             <span><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg>${fmt.format(c.km)} km</span>
+            ${extras}
           </div>
-          <ul class="car__feats">${c.itens.map((i) => `<li>${i}</li>`).join('')}</ul>
+          ${c.nota ? `<p class="car__note">${esc(c.nota)}</p>` : ''}
+          <ul class="car__feats">${(c.itens || []).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
           <div class="car__foot">
             <p class="car__price"><small>R$</small>${fmt.format(c.preco)}</p>
-            <a class="btn btn--primary" href="#" data-wa="Olá! Tenho interesse no ${c.marca} ${c.modelo} ${c.ano} que vi no site.">Tenho interesse</a>
+            <a class="btn btn--primary" href="#" data-wa="${esc(`Olá! Tenho interesse no ${nomeCompleto(c)} que vi no site.`)}">Tenho interesse</a>
           </div>
         </div>
-      </article>`).join('');
+      </article>`;
+  }
 
-    grid.innerHTML = cards + `
+  /* Página inicial: carros marcados como destaque + chamada para o estoque */
+  const grid = document.getElementById('cars-grid');
+  if (grid) {
+    const destaques = ESTOQUE.filter((c) => c.destaque).slice(0, 2);
+    const total = ESTOQUE.length;
+    grid.innerHTML = destaques.map(cardHTML).join('') + `
       <article class="car car--cta reveal">
-        <h3>Não achou o seu?</h3>
-        <p>Nosso estoque muda toda semana. Conte o que você procura que a gente encontra para você.</p>
-        <a class="btn btn--light" href="#" data-wa="Olá! Estou procurando um carro e gostaria de ver o estoque completo.">
-          <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+        <h3>${total > 1 ? `${total} carros no estoque` : 'Veja o estoque'}</h3>
+        <p>Filtre por marca, modelo, preço, ano ou quilometragem e encontre o seu.</p>
+        <a class="btn btn--light" href="estoque.html">
           Ver estoque completo
+          <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
         </a>
       </article>`;
+  }
+
+  /* Página Estoque: lista com filtros */
+  const stock = document.getElementById('estoque-grid');
+  if (stock) {
+    const fMarca = document.getElementById('f-marca');
+    const fModelo = document.getElementById('f-modelo');
+    const fOrdem = document.getElementById('f-ordem');
+    const fLimpar = document.getElementById('f-limpar');
+    const count = document.getElementById('estoque-count');
+    const ptBR = (a, b) => a.localeCompare(b, 'pt-BR');
+    const unicos = (lista) => [...new Set(lista)].sort(ptBR);
+
+    const ORDENS = {
+      recentes: (a, b) => String(b.publicado || '').localeCompare(String(a.publicado || '')),
+      'menor-preco': (a, b) => a.preco - b.preco,
+      'maior-preco': (a, b) => b.preco - a.preco,
+      'ano-novo': (a, b) => b.ano - a.ano || a.km - b.km,
+      'menor-km': (a, b) => a.km - b.km
+    };
+
+    const preencher = (sel, valores, primeiro) => {
+      sel.innerHTML = `<option value="">${primeiro}</option>` +
+        valores.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
+    };
+
+    function atualizarModelos() {
+      const atual = fModelo.value;
+      const base = fMarca.value ? ESTOQUE.filter((c) => c.marca === fMarca.value) : ESTOQUE;
+      const modelos = unicos(base.map((c) => c.modelo));
+      preencher(fModelo, modelos, 'Todos os modelos');
+      fModelo.value = modelos.includes(atual) ? atual : '';
+    }
+
+    function render() {
+      const lista = ESTOQUE
+        .filter((c) => !fMarca.value || c.marca === fMarca.value)
+        .filter((c) => !fModelo.value || c.modelo === fModelo.value)
+        .slice()
+        .sort(ORDENS[fOrdem.value] || ORDENS.recentes);
+
+      const filtrando = Boolean(fMarca.value || fModelo.value);
+      fLimpar.hidden = !filtrando && fOrdem.value === 'recentes';
+      count.textContent = lista.length === 1 ? '1 carro' : `${lista.length} carros`;
+
+      stock.innerHTML = lista.length ? lista.map(cardHTML).join('') : `
+        <div class="stock-empty">
+          <p>Nenhum carro com esses filtros agora.</p>
+          <button type="button" class="btn btn--ghost" data-limpar>Ver todos os carros</button>
+        </div>`;
+      bindWhatsApp(stock);
+      stock.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+
+      const q = new URLSearchParams();
+      if (fMarca.value) q.set('marca', fMarca.value);
+      if (fModelo.value) q.set('modelo', fModelo.value);
+      if (fOrdem.value !== 'recentes') q.set('ordem', fOrdem.value);
+      const qs = q.toString();
+      try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '')); } catch (e) { /* ok */ }
+    }
+
+    function limpar() {
+      fMarca.value = '';
+      fOrdem.value = 'recentes';
+      atualizarModelos();
+      fModelo.value = '';
+      render();
+    }
+
+    preencher(fMarca, unicos(ESTOQUE.map((c) => c.marca)), 'Todas as marcas');
+    const q = new URLSearchParams(location.search);
+    if (q.get('marca') && ESTOQUE.some((c) => c.marca === q.get('marca'))) fMarca.value = q.get('marca');
+    atualizarModelos();
+    if (q.get('modelo')) fModelo.value = [...fModelo.options].some((o) => o.value === q.get('modelo')) ? q.get('modelo') : '';
+    if (q.get('ordem') && ORDENS[q.get('ordem')]) fOrdem.value = q.get('ordem');
+
+    fMarca.addEventListener('change', () => { atualizarModelos(); render(); });
+    fModelo.addEventListener('change', render);
+    fOrdem.addEventListener('change', render);
+    fLimpar.addEventListener('click', limpar);
+    stock.addEventListener('click', (e) => { if (e.target.closest('[data-limpar]')) limpar(); });
+    render();
   }
 
   bindWhatsApp(document);
@@ -105,7 +180,9 @@
 
   /* ===== Link ativo no menu ===== */
   const links = [...document.querySelectorAll('.nav ul a')];
-  const sections = links.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const sections = links
+    .filter((a) => (a.getAttribute('href') || '').startsWith('#'))
+    .map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if ('IntersectionObserver' in window) {
     const spy = new IntersectionObserver((entries) => {
       entries.forEach((en) => {
@@ -127,9 +204,10 @@
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
   }
 
-  /* ===== Aberto agora? (horário de Brasília) ===== */
-  const openEl = document.getElementById('open-now');
-  if (openEl) {
+  /* ===== Aberto agora? (horário de Brasília) =====
+     Seg a sex 9h às 18h · Sáb 9h às 13h · Dom fechado */
+  const openEls = document.querySelectorAll('[data-open-now]');
+  if (openEls.length) {
     try {
       const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Sao_Paulo', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'
@@ -140,9 +218,11 @@
       let open = false;
       if (['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].includes(day)) open = mins >= 540 && mins < 1080;
       else if (day === 'Sat') open = mins >= 540 && mins < 780;
-      openEl.textContent = open ? 'Aberto agora' : 'Fechado agora · fale com a gente pelo WhatsApp';
-      openEl.classList.add(open ? 'is-open' : 'is-closed');
-      openEl.hidden = false;
+      openEls.forEach((el) => {
+        el.textContent = open ? 'Aberto agora' : (el.dataset.openNow || 'Fechado agora');
+        el.classList.add(open ? 'is-open' : 'is-closed');
+        el.hidden = false;
+      });
     } catch (e) { /* sem suporte a fuso horário */ }
   }
 
@@ -319,7 +399,7 @@
     ESTOQUE.forEach((c, i) => {
       const op = document.createElement('option');
       op.value = String(i);
-      op.textContent = `${c.marca} ${c.modelo} ${c.ano} · ${brl(c.preco)}`;
+      op.textContent = `${nomeCompleto(c)} · ${brl(c.preco)}`;
       carro.appendChild(op);
     });
 
@@ -379,7 +459,7 @@
         `CPF: ${cliente.cpf}`,
         '',
         '*Simulação*',
-        c ? `Carro: ${c.marca} ${c.modelo} ${c.ano}` : null,
+        c ? `Carro: ${nomeCompleto(c)}` : null,
         `Valor do carro: ${brl(r.v)}`,
         `Entrada: ${brl(r.ent)} (${r.pct}%)`,
         `Valor financiado: ${brl(r.fin)}`,

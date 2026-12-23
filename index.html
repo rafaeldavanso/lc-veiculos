@@ -58,7 +58,7 @@
       <nav class="nav" id="menu" aria-label="Navegação principal">
         <ul>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#destaques">Destaques</a></li>
+          <li><a href="estoque.html">Estoque</a></li>
           <li><a href="#consignacao">Consignação</a></li>
           <li><a href="#financiamento">Financiamento</a></li>
           <li><a href="#entregas">Clientes</a></li>
@@ -92,14 +92,23 @@
             e uma equipe que cuida de tudo para você sair de carro novo com tranquilidade.
           </p>
           <div class="hero__actions">
-            <a href="#destaques" class="btn btn--primary btn--lg">
-              Ver destaques
+            <a href="estoque.html" class="btn btn--primary btn--lg">
+              Ver estoque
               <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg>
             </a>
             <a href="#" class="btn btn--ghost btn--lg" data-wa="Olá! Quero uma avaliação do meu carro na troca.">
               <svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg>
               Avaliar meu carro
             </a>
+          </div>
+          <div class="hero__hours" aria-label="Horário de funcionamento">
+            <svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>
+            <ul>
+              <li><strong>Seg a sex</strong> 9h às 18h</li>
+              <li><strong>Sábado</strong> 9h às 13h</li>
+              <li><strong>Domingo</strong> fechado</li>
+            </ul>
+            <p class="open-now" data-open-now="Fechado agora" hidden></p>
           </div>
           <ul class="hero__facts">
             <li><strong>Compra</strong><span>pagamento à vista</span></li>
@@ -428,7 +437,7 @@
             <div><span>Sábado</span><strong>9h – 13h</strong></div>
             <div><span>Domingo</span><strong class="closed">Fechado</strong></div>
           </div>
-          <p class="open-now" id="open-now" hidden></p>
+          <p class="open-now" data-open-now="Fechado agora · fale com a gente pelo WhatsApp" hidden></p>
           <a class="btn btn--ghost route" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Cel.+Quito+Junqueira,+529+-+Campos+El%C3%ADseos,+Ribeir%C3%A3o+Preto+-+SP" target="_blank" rel="noopener">
             <svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>
             Como chegar
@@ -465,7 +474,8 @@
     <div class="container footer__inner">
       <img src="assets/img/logo-lc-wide.png" alt="LC Veículos" width="536" height="188" loading="lazy">
       <p>Especialistas em seminovos · Compramos, vendemos e trocamos.<br>
-         Av. Cel. Quito Junqueira, 529 – Campos Elíseos – Ribeirão Preto/SP</p>
+         Av. Cel. Quito Junqueira, 529 – Campos Elíseos – Ribeirão Preto/SP<br>
+         Segunda a sexta, 9h às 18h · Sábado, 9h às 13h · Domingo fechado</p>
       <p class="footer__note">*Financiamento sujeito à análise de crédito. Condições, taxas e prazos podem variar; consulte na loja.
         Fotos meramente ilustrativas; disponibilidade e preços sujeitos a alteração sem aviso prévio.</p>
       <p class="footer__links">
@@ -494,12 +504,16 @@
       <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
       <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
       <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><path d="M5 8v8M12 8v8M19 8v2a2 2 0 0 1-2 2H5"/></symbol>
+      <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M2 22h14M7 8h4"/><path d="M15 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-3-3"/></symbol>
       <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
       <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.47-9.47 9.47zm8.06-17.53A11.32 11.32 0 0 0 12.05.63C5.77.63.66 5.74.66 12.02c0 2.01.52 3.97 1.52 5.69L.56 23.6l6.03-1.58a11.37 11.37 0 0 0 5.45 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></symbol>
     </defs>
   </svg>
 
+  <script src="assets/js/estoque-dados.js" defer></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/cookies.js" defer></script>
 </body>
